@@ -1,0 +1,196 @@
+/* ============================================================
+   食练 · 记录与复评
+   ============================================================ */
+
+.records-reminder { margin-top: 0; padding-top: 13px; padding-bottom: 13px; }
+.records-reminder strong { font-size: 13px; }
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric-card { padding: 17px 18px 15px; border-radius: 18px; }
+
+.metric-card .eyebrow {
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+}
+
+.metric-value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: var(--ink);
+  font-size: clamp(23px, 2.4vw, 31px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-value span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.metric-down { color: var(--green); }
+.metric-up { color: #a96e1c; }
+
+.metric-card .hint { margin-top: 7px; font-size: 11.8px; line-height: 1.65; }
+
+.records-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 326px;
+  gap: 18px;
+  align-items: start;
+}
+
+.records-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.records-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.records-main .panel-head h2 { display: flex; align-items: center; gap: 7px; }
+.records-main .panel-head h2 svg { color: var(--green); }
+
+.records-aside .panel h3 { margin-bottom: 6px; font-size: 18px; }
+.records-aside .panel > .hint { line-height: 1.72; }
+.records-aside .panel > .btn-full { margin-top: 14px; }
+.records-aside .panel > .btn-full + .hint { margin-top: 8px; font-size: 11.5px; }
+
+/* ---------- 记录表单 ---------- */
+
+.metric-form-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.metric-note-field { grid-column: span 2; }
+
+.metric-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid #eee6d8;
+}
+
+.metric-form-actions .hint { flex: 1 1 300px; margin: 0; font-size: 11.7px; line-height: 1.68; }
+
+.metric-form-actions .btn { flex-shrink: 0; margin-left: auto; }
+
+/* ---------- 体重趋势图 ---------- */
+
+.trend-wrap {
+  margin-top: 12px;
+  padding: 10px 8px 4px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(180deg, #fffdf8, #fbf7ed);
+}
+
+.trend-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.trend-gridline { stroke: #e7dece; stroke-width: 1; stroke-dasharray: 3 4; }
+.trend-axis-label { fill: var(--faint); font-family: var(--font-sans); font-size: 9.5px; }
+.trend-line { fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.trend-dot { fill: var(--surface); stroke: var(--green); stroke-width: 2.2; }
+.trend-dot-latest { fill: var(--lime); stroke: var(--green); stroke-width: 2.5; }
+.trend-point-label { fill: var(--ink-2); font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; }
+
+/* ---------- 时间线与复评历史 ---------- */
+
+.timeline-list,
+.reeval-history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.timeline-row,
+.reeval-record {
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface-2);
+}
+
+.timeline-date,
+.reeval-record-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 6px;
+}
+
+.timeline-date strong,
+.reeval-record-head strong { font-size: 12.8px; font-weight: 700; line-height: 1.5; }
+
+.timeline-values,
+.reeval-record-values { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+
+.timeline-values > span,
+.reeval-record-values > span {
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: #f1ebdd;
+  color: var(--muted);
+  font-size: 11.3px;
+  line-height: 1.65;
+  white-space: nowrap;
+}
+
+.timeline-values strong,
+.reeval-record-values strong { color: var(--ink-2); font-weight: 650; }
+
+.timeline-note {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11.8px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reeval-record-meta {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11.3px;
+  line-height: 1.65;
+}
+
+.reeval-warning { margin-top: 8px; padding: 9px 11px; font-size: 11.7px; line-height: 1.65; }
+
+.how-list-plain { gap: 13px; margin-top: 13px; }
+.how-list-plain strong { font-size: 12.6px; }
+.how-list-plain p { font-size: 11.8px; line-height: 1.68; }
+
+/* ---------- 弹窗内的复评表单 ---------- */
+
+.modal .form-stack > .callout { margin-top: 0; }
+.modal .form-stack > .hint { margin-top: 2px; font-size: 12px; }
+.modal .field > .choice-row { margin-top: 2px; }

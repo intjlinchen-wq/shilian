@@ -1,0 +1,16 @@
+/* ============================================================
+   食练 · 样式入口
+   导入顺序：基础变量/控件 → 应用外壳 → 页面 → 响应式收尾
+   ============================================================ */
+
+@import "./styles/base.css";
+@import "./styles/shell.css";
+@import "./styles/pages-common.css";
+@import "./styles/pages-today.css";
+@import "./styles/pages-adjust.css";
+@import "./styles/pages-onboarding.css";
+@import "./styles/pages-profile.css";
+@import "./styles/pages-records.css";
+@import "./styles/pages-foods.css";
+@import "./styles/pages-settings.css";
+@import "./styles/responsive.css";

@@ -1,0 +1,332 @@
+/* ============================================================
+   食练 · 响应式（平板 / 手机）
+   断点：1120 应用外壳；980 双栏收束；760 表单；640/560 手机
+   ============================================================ */
+
+/* ---------- ≤1120：侧栏 → 顶栏 + 底部导航 ---------- */
+
+@media (max-width: 1120px) {
+  .sidebar { display: none; }
+
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    min-height: 60px;
+    padding: 8px 22px;
+    border-bottom: 1px solid rgba(160, 142, 110, 0.2);
+    background: rgba(245, 240, 229, 0.92);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .mobile-topbar .brand { min-width: 0; padding: 4px 2px; }
+  .mobile-topbar .brand-mark { width: 32px; height: 32px; border-radius: 10px; }
+  .mobile-topbar .brand-name { font-size: 22px; line-height: 1; }
+  /* 浅色顶栏上使用深绿图标，避免沿用侧栏深底配色后看不清。 */
+  .mobile-topbar .persist-pill { flex-shrink: 0; background: rgba(31, 106, 78, 0.09); color: var(--green); }
+  .mobile-topbar .persist-pill.persist-warn { background: rgba(189, 126, 29, 0.14); color: #8a5a10; }
+
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    padding: 7px max(8px, env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    border-top: 1px solid rgba(160, 142, 110, 0.24);
+    background: rgba(255, 253, 248, 0.95);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 -12px 30px -22px rgba(27, 53, 44, 0.4);
+  }
+
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 46px;
+    padding: 4px 2px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 10.5px;
+    font-weight: 650;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .bottom-nav-item svg { flex-shrink: 0; }
+  .bottom-nav-item:hover { color: var(--ink); }
+  .bottom-nav-item.active { background: rgba(31, 106, 78, 0.08); color: var(--green); font-weight: 750; }
+
+  .main-content { padding: 26px 24px 96px; }
+  .main-inner { max-width: 100%; }
+  .app-footer { display: none; }
+}
+
+/* ---------- ≤980：双栏页面收成单栏 ---------- */
+
+@media (max-width: 980px) {
+  .today-grid,
+  .adjust-grid,
+  .settings-layout,
+  .records-grid,
+  .profile-layout { grid-template-columns: minmax(0, 1fr); }
+
+  .today-aside,
+  .adjust-aside,
+  .settings-aside,
+  .records-aside,
+  .profile-side { position: static; top: auto; }
+
+  .today-aside,
+  .settings-aside,
+  .records-aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 14px;
+  }
+
+  .adjust-aside { display: flex; flex-direction: column; gap: 14px; }
+
+  .profile-side { display: flex; flex-direction: column; gap: 12px; }
+  .profile-tabs { flex-direction: row; flex-wrap: wrap; }
+  .profile-tab { flex: 1 1 150px; }
+  .profile-side .disclaimer-mini { padding: 0 4px; }
+}
+
+/* ---------- ≤760：平板竖屏 / 大屏手机 ---------- */
+
+@media (max-width: 760px) {
+  .today-aside,
+  .settings-aside,
+  .records-aside { display: flex; flex-direction: column; gap: 14px; }
+
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .adjust-two-col { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+
+  .metric-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .metric-note-field { grid-column: 1 / -1 !important; }
+  .metric-form-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+  .metric-form-actions .hint { flex: 0 0 auto; }
+  .metric-form-actions .btn { width: 100%; margin-left: 0; }
+
+  .form-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .form-grid .span-2,
+  .form-grid .field-span-2,
+  .form-grid .field.span-2 { grid-column: auto; }
+
+  .review-grid { grid-template-columns: minmax(0, 1fr); }
+  .food-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .recipe-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .library-filter { flex: 1 1 150px; }
+}
+
+/* ---------- ≤640：手机 ---------- */
+
+@media (max-width: 640px) {
+  .mobile-topbar { min-height: 54px; padding: 6px 16px; }
+  .mobile-topbar .brand-mark { width: 28px; height: 28px; border-radius: 9px; }
+  .mobile-topbar .brand-name { font-size: 20px; }
+
+  .main-content { padding: 18px 14px 96px; }
+  .bottom-nav { gap: 0; padding: 5px max(6px, env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
+  .bottom-nav-item { min-height: 46px; padding: 4px 1px; font-size: 10px; }
+
+  .panel { padding: 18px 16px; border-radius: 18px; }
+  .adjust-main .panel,
+  .today-aside .panel,
+  .records-aside .panel { padding: 17px 16px; }
+  .profile-form-panel,
+  .settings-section,
+  .settings-principle,
+  .settings-help { padding: 18px 16px; }
+
+  .section-head h2 { font-size: 19px; }
+
+  /* 今日方案 */
+  .hero-card { padding: 20px 18px 18px; border-radius: 24px; }
+  .hero-number { font-size: clamp(44px, 14vw, 60px); }
+  .hero-note { font-size: 11.5px; }
+  .hero-macros { gap: 12px; margin-top: 18px; padding-top: 15px; }
+  .hero-macro-head { font-size: 11px; }
+  .hero-macro-head span:last-child { white-space: normal; }
+
+  .meal-card { padding: 15px 14px 6px; border-radius: 18px; }
+  .meal-head { gap: 8px; }
+  .meal-emoji { width: 36px; height: 36px; border-radius: 11px; font-size: 19px; }
+  .meal-title { gap: 9px; }
+  .meal-title h3 { font-size: 15.5px; }
+  .meal-check { padding: 5px 9px; font-size: 11px; }
+  .menu-entry { gap: 8px; padding: 11px 0; }
+  .entry-emoji { width: 30px; height: 30px; border-radius: 10px; font-size: 16px; }
+  .entry-head strong { font-size: 13.2px; }
+
+  /* 买菜清单 */
+  .shopping-panel { padding-bottom: 16px; }
+  .shopping-head { margin-bottom: 8px; }
+  .shopping-toggle { padding: 6px 10px; font-size: 11.5px; }
+  .shopping-body { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .shopping-item { padding: 9px 6px; }
+  .shopping-group { padding: 11px 12px 10px; }
+
+  /* 调整今天 */
+  .session-row { gap: 8px; padding: 9px 9px; }
+  .session-edit > select.input { max-width: none; }
+  .session-minutes { width: 100px; }
+  .training-add { padding: 12px 12px 13px; }
+  .training-add-row > select.input { flex: 1 1 100%; }
+  .training-mins { flex: 1; width: auto; }
+  .training-add-row .btn { flex: 1 1 auto; }
+  .timing-field .choice-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .extra-confirm { padding: 11px 12px; }
+  .extra-confirm-controls { width: 100%; }
+  .extra-confirm-controls .input-unit { flex: 1; width: auto; }
+  .extra-confirm-controls .btn { flex: 1 1 auto; }
+  .pick-list { max-height: 280px; }
+
+  /* 档案 / 记录 / 设置 */
+  .profile-id-card { padding: 18px 16px; }
+  .profile-foot-btns { width: 100%; margin-left: 0; }
+  .profile-foot-btns .btn { flex: 1 1 auto; }
+
+  .metric-value { font-size: 28px; }
+  .metric-card { padding: 16px 15px; }
+  .metric-form-actions .btn { margin-left: 0; }
+  .trend-wrap { padding: 6px 4px 2px; }
+
+  .settings-aside,
+  .records-aside { gap: 12px; }
+  .data-action-card,
+  .danger-zone { flex-direction: column; align-items: stretch; gap: 9px; }
+  .data-action-card .btn,
+  .danger-zone .btn { align-self: flex-start; }
+  .settings-actions .btn { flex: 1 1 auto; }
+
+  /* 食物库 */
+  .library-toolbar { padding: 10px; gap: 8px; }
+  .library-tabs { width: 100%; }
+  .library-tabs button { flex: 1; justify-content: center; }
+  .library-search { flex-basis: 100%; }
+  .library-filter { flex: 1 1 100%; width: 100%; }
+  .food-card { padding: 14px 14px 13px; border-radius: 16px; }
+  .recipe-card { padding: 14px; border-radius: 16px; }
+
+  /* 选择器 */
+  .choice-grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .choice-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .choice-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .choice-grid { gap: 8px; }
+
+  /* 弹窗 */
+  .modal-backdrop { padding: 10px; }
+  .modal { max-height: 92dvh; border-radius: 20px; }
+  .modal-head { gap: 10px; padding: 18px 18px 13px; }
+  .modal-title { font-size: 19px; }
+  .modal-body { padding: 15px 18px 18px; }
+  .modal-foot { gap: 8px; padding: 12px 18px calc(14px + env(safe-area-inset-bottom)); }
+  .modal-foot .btn { flex: 1 1 auto; }
+  .nutrient-edit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ingredient-edit-row { grid-template-columns: minmax(0, 1fr) 94px 32px; gap: 6px; }
+  .usda-results li { flex-wrap: wrap; gap: 8px; }
+  .toast-stack { top: 10px; right: 12px; width: min(380px, calc(100vw - 24px)); }
+}
+
+/* ---------- ≤560：小屏手机细节 ---------- */
+
+@media (max-width: 560px) {
+  .hero-main { flex-direction: column; align-items: flex-start; gap: 13px; }
+  .hero-ring { width: 98px; height: 98px; }
+  .hero-ring-inner { width: 76px; height: 76px; }
+  .ring-pct { font-size: 21px; }
+  .ring-cap { margin-top: 3px; font-size: 9px; }
+  .hero-macros { gap: 10px; }
+  .hero-macro-head { flex-direction: column; gap: 0; }
+  .hero-macro-head span:last-child { font-size: 10.5px; }
+
+  .food-grid { grid-template-columns: minmax(0, 1fr); }
+
+  /* 档案：固定习惯编辑行改为两行网格 */
+  .habit-edit-row {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 96px 34px;
+    align-items: center;
+    gap: 7px 8px;
+    padding: 9px 9px;
+  }
+  .habit-edit-row > .pick-emoji { grid-column: 1; grid-row: 1; }
+  .habit-edit-row .habit-edit-name { grid-column: 2 / 4; grid-row: 1; }
+  .habit-edit-row > .icon-btn { grid-column: 4; grid-row: 1; }
+  .habit-edit-row > select.input { grid-column: 1 / 3; grid-row: 2; width: 100%; max-width: none; }
+  .habit-edit-row .habit-grams { grid-column: 3 / 5; grid-row: 2; width: 100%; }
+  .habit-confirm-row > .habit-picked { flex-basis: 100%; }
+
+  /* 首次设置 / 档案中的选择卡片 */
+  .choice-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .ob-card-head h2 { font-size: 22px; }
+  .review-card { padding: 13px 12px; }
+}
+
+/* ---------- 首次设置（独立于应用外壳） ---------- */
+
+@media (max-width: 1040px) {
+  .ob-page { display: block; }
+  .ob-aside { display: none; }
+  .ob-main { min-height: 100vh; padding: 22px 20px 30px; }
+  .ob-topline { max-width: 780px; }
+  .ob-mobile-brand { display: inline-flex; }
+  .ob-card { max-width: 780px; }
+}
+
+@media (max-width: 760px) {
+  .ob-main { padding: 14px 12px 26px; }
+  .ob-topline { margin-bottom: 11px; padding: 0 3px; }
+  .ob-card { border-radius: 20px; }
+  .ob-steps { gap: 0; padding: 10px 14px 0; }
+  .ob-steps li button { gap: 5px; padding-left: 3px; padding-right: 3px; padding-bottom: 10px; font-size: 11px; }
+  .ob-step-dot { width: 20px; height: 20px; font-size: 10px; }
+  .ob-card-head { padding: 18px 20px 0; }
+  .ob-body { padding: 14px 20px 8px; }
+  .ob-card > .form-error { margin: 0 20px 12px; }
+  .ob-foot { gap: 10px 12px; padding: 14px 20px 16px; }
+  .ob-legal { font-size: 10.5px; }
+}
+
+@media (max-width: 560px) {
+  .ob-main { padding: 10px 10px 22px; }
+  .ob-topline { margin-bottom: 8px; }
+  .ob-mobile-brand .brand-name { font-size: 21px; }
+  .ob-mobile-brand .brand-mark { width: 30px; height: 30px; border-radius: 10px; }
+  .ob-step-label { display: none; }
+  .ob-steps li button { justify-content: center; padding-top: 2px; padding-bottom: 11px; }
+  .ob-step-dot { width: 25px; height: 25px; font-size: 11px; }
+  .ob-card { border-radius: 18px; }
+  .ob-card-head { padding: 16px 16px 0; }
+  .ob-card-head h2 { font-size: 21px; }
+  .ob-card-head .muted { font-size: 12.5px; line-height: 1.7; }
+  .ob-body { padding: 12px 16px 6px; }
+  .ob-card > .form-error { margin: 0 16px 11px; }
+  .ob-foot { padding: 13px 16px 16px; }
+  .ob-foot-actions { width: 100%; justify-content: space-between; gap: 8px; }
+  .ob-foot-actions .ob-foot-note { flex: 1 1 100%; max-width: none; }
+  .ob-foot-actions .btn { flex: 1 1 auto; }
+  .ob-foot > .btn { flex: 1 1 auto; }
+  .health-box { padding: 14px 13px; border-radius: 15px; }
+  .review-card { padding: 12px 11px; }
+}

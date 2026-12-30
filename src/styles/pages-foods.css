@@ -1,0 +1,315 @@
+/* ============================================================
+   食练 · 食物与菜谱
+   ============================================================ */
+
+/* ---------- 工具栏 ---------- */
+
+.library-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 18px;
+}
+
+.library-tabs { flex-shrink: 0; }
+
+.library-tabs button { display: inline-flex; align-items: center; gap: 6px; }
+
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(27, 53, 44, 0.07);
+  color: var(--muted);
+  font-size: 10.3px;
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.library-tabs button.active .tab-count { background: rgba(31, 106, 78, 0.14); color: var(--green); }
+
+.library-search { flex: 1 1 230px; min-width: 160px; }
+
+.library-filter {
+  flex: 0 1 194px;
+  width: auto;
+  min-width: 140px;
+  min-height: 38px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  appearance: auto;
+  font-size: 12.5px;
+  background-color: var(--surface);
+}
+
+.library-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 0 3px;
+  color: var(--muted);
+  font-size: 11.8px;
+  line-height: 1.65;
+}
+
+.library-meta strong { color: var(--ink-2); font-weight: 750; }
+
+.library-footnote {
+  margin-top: 2px;
+  padding: 0 3px;
+  color: var(--faint);
+  font-size: 11.4px;
+  line-height: 1.78;
+}
+
+.load-more-row { display: flex; justify-content: center; margin-top: 2px; }
+
+/* ---------- 食物卡片 ---------- */
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+  gap: 13px;
+}
+
+.food-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 16px 15px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-2px);
+  border-color: #d8cfbc;
+  box-shadow: var(--shadow-md);
+}
+
+.food-card-head,
+.recipe-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+}
+
+.food-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #f8f3e5, #edf3df);
+  font-size: 23px;
+  line-height: 1;
+}
+
+.food-card-title { flex: 1; min-width: 0; }
+.food-card-title h3 { font-size: 14.5px; font-weight: 700; line-height: 1.42; overflow-wrap: anywhere; }
+
+.food-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.food-badges .badge { padding: 2px 7px; font-size: 10px; line-height: 1.45; }
+
+.food-card-actions { display: flex; flex-shrink: 0; gap: 0; margin: -5px -5px 0 0; }
+.food-card-actions .icon-btn { width: 30px; height: 30px; }
+
+/* 表单里的小标题保留单位原本的小写 g，不继承全局 eyebrow 的大写转换。 */
+.modal .divider-head .eyebrow { text-transform: none; }
+
+.food-macros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding-top: 9px;
+  border-top: 1px solid #efe8da;
+}
+
+.food-macros > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.food-macros strong { color: var(--ink); font-size: 15px; font-weight: 750; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.food-macros small { color: var(--faint); font-size: 9.7px; line-height: 1.45; white-space: nowrap; }
+
+.food-per { margin-top: -3px; color: var(--faint); font-size: 10.6px; line-height: 1.5; }
+.food-serving { color: var(--ink-2); font-size: 11.3px; line-height: 1.55; }
+.food-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 1px; }
+.food-tags .badge { padding: 2px 7px; font-size: 10px; }
+.food-note { color: var(--muted); font-size: 11.3px; line-height: 1.65; overflow-wrap: anywhere; }
+
+/* ---------- 菜谱卡片 ---------- */
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(306px, 1fr));
+  gap: 13px;
+  align-items: start;
+}
+
+.recipe-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.recipe-desc { color: var(--muted); font-size: 12.2px; line-height: 1.7; }
+
+.recipe-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 15px;
+  padding: 8px 0;
+  border-top: 1px solid #efe8da;
+  border-bottom: 1px solid #efe8da;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.recipe-meta-row strong { color: var(--ink-2); font-weight: 700; }
+
+.recipe-details {
+  margin-top: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.recipe-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  color: var(--green);
+  font-size: 12.3px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+
+.recipe-details > summary::-webkit-details-marker { display: none; }
+.recipe-details > summary::after { content: "＋"; color: var(--muted); font-size: 13px; font-weight: 500; line-height: 1; }
+.recipe-details[open] > summary::after { content: "−"; }
+
+.recipe-details-body { padding: 0 12px 12px; border-top: 1px solid var(--line); }
+.recipe-details-body h4 { margin: 11px 0 5px; color: var(--ink-2); font-size: 12px; }
+
+/* 只作用于菜谱卡内部：今日方案里同名类用于饮食清单的药丸标签，样式不同。 */
+.recipe-details-body .ingredient-list {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 2px;
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+
+.recipe-details-body .ingredient-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 2px 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.recipe-details-body .ingredient-list strong { color: var(--ink-2); font-weight: 650; white-space: nowrap; }
+
+.recipe-details-body .step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding-left: 18px;
+  list-style: decimal;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.72;
+}
+
+.recipe-details-body .step-list li { margin: 0; padding-left: 0; }
+.recipe-details-body .step-list li::marker { color: var(--green); font-weight: 700; }
+
+/* ---------- 食物 / 菜谱编辑弹窗 ---------- */
+
+.modal .form-grid + .divider-head { margin-top: 20px; }
+
+.nutrient-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px 10px;
+}
+
+.nutrient-edit-grid .field > label { font-size: 11.3px; }
+.nutrient-edit-grid .optional { margin-left: 2px; padding: 0 4px; font-size: 9.3px; vertical-align: 1px; }
+.nutrient-edit-grid .input { min-height: 38px; padding: 7px 9px; font-size: 12.5px; }
+
+.modal .divider-head + .field { margin-bottom: 4px; }
+.modal .field > .chip-wrap { margin-top: 2px; }
+
+.ingredient-edit-list { display: flex; flex-direction: column; gap: 7px; margin: 3px 0 10px; }
+
+.ingredient-edit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px 34px;
+  align-items: center;
+  gap: 8px;
+}
+
+.ingredient-edit-row select.input { width: 100%; min-width: 0; }
+.ingredient-edit-row .input-unit { width: 100%; }
+.ingredient-edit-row .icon-btn { justify-self: end; }
+
+.recipe-steps-field { margin-top: 12px; }
+.recipe-steps-field .textarea { min-height: 106px; line-height: 1.7; resize: vertical; }
+.modal .textarea { resize: vertical; }
+
+/* ---------- USDA 查询弹窗 ---------- */
+
+.usda-search-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.usda-search-row .search-box { flex: 1; min-width: 0; }
+.usda-search-row .btn { flex-shrink: 0; }
+
+.usda-results { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+
+.usda-results li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface-2);
+}
+
+.usda-result-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.usda-result-main strong { font-size: 12.8px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.usda-result-main small { color: var(--muted); font-size: 11px; line-height: 1.55; }
+.usda-result-main span { color: var(--ink-2); font-size: 11.5px; line-height: 1.55; }
+.usda-results .btn { flex-shrink: 0; }

@@ -1,0 +1,375 @@
+/* ============================================================
+   食练 · 应用外壳（侧边栏 / 移动顶栏 / 底部导航）
+   ============================================================ */
+
+.app-shell {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+}
+
+/* ---------- 品牌 ---------- */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 800;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #d8f085 0%, #bde05a 100%);
+  color: #123b2c;
+  box-shadow: inset 0 -2px 0 rgba(13, 55, 40, 0.14), 0 8px 16px -12px rgba(0, 0, 0, 0.5);
+}
+
+.brand-name {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  line-height: 1;
+}
+
+/* ---------- 桌面侧边栏 ---------- */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-self: flex-start;
+  width: 258px;
+  height: 100vh;
+  height: 100dvh;
+  padding: 26px 16px 18px;
+  overflow-y: auto;
+  background:
+    radial-gradient(380px 300px at 110% -6%, rgba(203, 233, 107, 0.14), transparent 64%),
+    linear-gradient(178deg, #174434 0%, #11392c 46%, #0c2c22 100%);
+  color: #e6efe2;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.sidebar::after {
+  content: "";
+  position: absolute;
+  right: -82px;
+  bottom: 150px;
+  z-index: 0;
+  width: 196px;
+  height: 196px;
+  border: 1px solid rgba(203, 233, 107, 0.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 26px rgba(203, 233, 107, 0.025), 0 0 0 54px rgba(203, 233, 107, 0.018);
+  pointer-events: none;
+}
+
+.sidebar > * { position: relative; z-index: 1; }
+
+.sidebar-brand {
+  align-self: flex-start;
+  padding: 5px 8px;
+  border-radius: 13px;
+  color: #f8f5e4;
+  transition: background-color 0.18s ease;
+}
+
+.sidebar-brand:hover { background: rgba(255, 255, 255, 0.06); }
+.sidebar-brand .brand-name { color: #f8f5e4; font-size: 22px; }
+
+.sidebar-tagline {
+  margin: 17px 8px 0;
+  color: rgba(230, 240, 221, 0.55);
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+}
+
+.side-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 30px;
+}
+
+.side-nav-label {
+  margin: 0 0 8px;
+  padding: 0 12px;
+  color: rgba(226, 239, 216, 0.38);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  line-height: 1.4;
+}
+
+.side-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: rgba(237, 244, 230, 0.76);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.side-nav-item svg { opacity: 0.86; transition: opacity 0.18s ease; }
+
+.side-nav-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fbfaf0;
+}
+
+.side-nav-item:active { transform: scale(0.99); }
+
+.side-nav-item.active {
+  background: linear-gradient(135deg, #d6ef82 0%, #c4e45e 100%);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #143c2e;
+  font-weight: 750;
+  box-shadow: 0 10px 24px -14px rgba(203, 233, 107, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.side-nav-item.active svg { opacity: 1; }
+
+.sidebar-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.sidebar-persist {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 8px;
+  padding: 0 7px;
+}
+
+.sidebar-persist p {
+  width: 100%;
+  color: rgba(227, 238, 218, 0.46);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.persist-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(203, 233, 107, 0.14);
+  color: #dcecb7;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.persist-pill.persist-warn {
+  background: rgba(242, 177, 80, 0.17);
+  color: #ffd59a;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.055);
+  color: inherit;
+  text-align: left;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.sidebar-user:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.13);
+}
+
+.sidebar-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d8f087 0%, #bce05a 100%);
+  color: #143d2d;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sidebar-user-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sidebar-user-text strong {
+  overflow: hidden;
+  color: #f2f5e3;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-user-text small {
+  overflow: hidden;
+  color: rgba(230, 240, 221, 0.52);
+  font-size: 10.5px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 主列 ---------- */
+
+.app-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.mobile-topbar { display: none; }
+.bottom-nav { display: none; }
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 34px 38px 0;
+  outline: none;
+}
+
+.main-inner {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.app-footer {
+  width: 100%;
+  max-width: 1240px;
+  margin: 38px auto 0;
+  padding: 20px 0 26px;
+  border-top: 1px solid rgba(160, 142, 110, 0.23);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.app-footer p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px 6px;
+  max-width: 880px;
+  margin: 2px auto 0;
+}
+
+.app-footer p svg { color: var(--green); flex-shrink: 0; }
+
+/* ---------- 无障碍跳转 ---------- */
+
+.skip-link {
+  position: fixed;
+  top: -64px;
+  left: 12px;
+  z-index: 5000;
+  padding: 10px 15px;
+  border-radius: 10px;
+  background: var(--green-deep);
+  color: #fffdf2;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: top 0.16s ease;
+}
+
+.skip-link:focus { top: 12px; color: #fffdf2; }
+
+/* ---------- 启动加载 ---------- */
+
+.boot-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    radial-gradient(600px 460px at 50% 40%, rgba(203, 233, 107, 0.22), transparent 65%),
+    var(--bg);
+  text-align: center;
+}
+
+.boot-screen .brand-mark {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 5px;
+  border-radius: 18px;
+}
+
+.boot-screen strong {
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+}
+
+.boot-screen p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}

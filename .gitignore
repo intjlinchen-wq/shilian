@@ -1,0 +1,21 @@
+# 依赖与本地环境
+node_modules/
+.env
+.env.*
+!.env.example
+
+# 开发 / 验证临时产物
+.verify/
+*.log
+*.local
+
+# 说明：dist/ 被有意保留并提交。
+# 一键启动脚本会直接使用已构建的 dist/，克隆后无需先构建即可在安装依赖后启动；
+# 修改源码后请重新运行 pnpm build，并提交更新后的 dist/。
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
